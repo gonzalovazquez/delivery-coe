@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Strategy | UsMakesTwo Delivery CoE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 8px 32px rgba(43, 45, 44, 0.08);
+    }
+    .philosophy-bg {
+        background: linear-gradient(135deg, rgba(74, 102, 88, 0.08) 0%, rgba(74, 102, 88, 0.02) 60%, transparent 100%);
+    }
+    .pillar-connector {
+        position: absolute;
+        top: 50%;
+        right: -1px;
+        width: 2px;
+        height: 40%;
+        transform: translateY(-50%);
+        background: linear-gradient(to bottom, transparent, rgba(74,102,88,0.2), transparent);
+    }
+    .timeline-connector {
+        position: absolute;
+        top: 28px;
+        left: calc(50% + 28px);
+        right: calc(-50% + 28px);
+        height: 2px;
+        background: linear-gradient(to right, rgba(74,102,88,0.4), rgba(74,102,88,0.1));
+    }
+</style>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "surface-container-highest": "rgba(255, 255, 255, 0.9)",
+                    "secondary-container": "#FBE9E3",
+                    "on-surface": "#2B2D2C",
+                    "on-secondary-fixed": "#451B10",
+                    "tertiary-container": "#E9EAE9",
+                    "on-tertiary-fixed-variant": "#444745",
+                    "inverse-surface": "#2C322D",
+                    "on-surface-variant": "#8C8F8D",
+                    "on-tertiary-container": "#2B2D2C",
+                    "on-primary-fixed": "#0C1F16",
+                    "secondary": "#E07A5F",
+                    "primary-fixed": "#D5E0D9",
+                    "surface-bright": "#FDFBF8",
+                    "surface-tint": "#4A6658",
+                    "outline": "rgba(255, 255, 255, 0.4)",
+                    "on-tertiary-fixed": "#191C1A",
+                    "surface-variant": "rgba(255, 255, 255, 0.4)",
+                    "primary-container": "#D5E0D9",
+                    "primary": "#4A6658",
+                    "on-error": "#FFFFFF",
+                    "inverse-on-surface": "#F7F5F2",
+                    "error": "#BA1A1A",
+                    "primary-fixed-dim": "#B1CDBE",
+                    "on-background": "#2B2D2C",
+                    "on-secondary-fixed-variant": "#A1442B",
+                    "surface-container-low": "rgba(255, 255, 255, 0.4)",
+                    "secondary-fixed": "#FBE9E3",
+                    "outline-variant": "rgba(43, 45, 44, 0.08)",
+                    "tertiary-fixed-dim": "#CACBCA",
+                    "surface-dim": "#E5E3E0",
+                    "on-secondary": "#FFFFFF",
+                    "on-primary": "#FFFFFF",
+                    "inverse-primary": "#B1CDBE",
+                    "error-container": "#FFDAD6",
+                    "surface-container": "rgba(255, 255, 255, 0.6)",
+                    "surface-container-high": "rgba(255, 255, 255, 0.8)",
+                    "surface-container-lowest": "#FFFFFF",
+                    "on-tertiary": "#FFFFFF",
+                    "on-primary-fixed-variant": "#334E41",
+                    "surface": "#F7F5F2",
+                    "background": "#F7F5F2",
+                    "secondary-fixed-dim": "#EFBDB1",
+                    "on-error-container": "#93000A",
+                    "on-primary-container": "#0C1F16",
+                    "tertiary-fixed": "#E9EAE9",
+                    "tertiary": "#8C8F8D",
+                    "on-secondary-container": "#451B10"
+                },
+                "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+                }
+            }
+        }
+    }
+</script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-stone-50/80 backdrop-blur-md shadow-sm flex justify-between items-center px-6 h-16">
+    <div class="flex items-center gap-8">
+        <span class="text-xl font-bold tracking-tight text-emerald-900">UsMakesTwo Delivery CoE</span>
+        <div class="hidden md:flex items-center bg-stone-200/40 rounded-full px-4 py-1.5 gap-2 border border-stone-200/50">
+            <span class="material-symbols-outlined text-stone-500 text-lg">search</span>
+            <input class="bg-transparent border-none focus:ring-0 text-sm w-64 text-stone-800 placeholder-stone-400" placeholder="Search insights..." type="text"/>
+        </div>
+    </div>
+    <div class="flex items-center gap-4">
+        <button class="hidden lg:flex items-center gap-2 bg-primary text-on-primary px-5 py-2 rounded-full text-sm font-semibold active:scale-95 duration-150 shadow-md">
+            <span class="material-symbols-outlined text-sm">auto_graph</span>
+            Global Report
+        </button>
+        <div class="flex items-center gap-2">
+            <button class="p-2 text-stone-600 hover:bg-stone-200/50 rounded-full transition-colors active:scale-95 duration-150">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button class="p-2 text-stone-600 hover:bg-stone-200/50 rounded-full transition-colors active:scale-95 duration-150">
+                <span class="material-symbols-outlined">settings</span>
+            </button>
+            <div class="h-8 w-8 rounded-full overflow-hidden border-2 border-primary/20">
+                <img alt="User Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTLNTDVBOWzga8lgDlNgYpPo39kfMfVCC8LuPmsZuhonJap41lxf2Oef432x--DxxFtPp9Xm0MorDuV6TTYnp_dCr4kUYt7tBkoeiCzUuMYHA72o_DY3ADlqcShEWJ2RTfdT5VJQh9e-Xmg6wIGyYYp4GRIzM0A-TvXJH-jDE97A1fbObScUMbnUSl_v4mwtqJ-zd9pa7duciAz9Z35kjbWIZlYb58Vr5SpFPudv0wv0ZdWYaVcjZVw3zTrijnaV5Ds8qWt4ZK3Lp6"/>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-stone-50 border-r border-stone-200/50 shadow-xl flex flex-col p-4 gap-2 pt-20">
+    <div class="px-4 mb-6">
+        <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-lg">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forest</span>
+            </div>
+            <div>
+                <h2 class="text-lg font-black text-emerald-900 leading-none">Sylvan Ethos</h2>
+                <p class="text-[10px] uppercase tracking-wider text-stone-500 font-bold">Modern Engineering</p>
+            </div>
+        </div>
+    </div>
+    <nav class="flex-1 space-y-1">
+        <a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="#">
+            <span class="material-symbols-outlined">dashboard</span>
+            Overview
+        </a>
+        <!-- Active Tab -->
+        <a class="flex items-center gap-3 px-4 py-3 bg-emerald-50 text-emerald-800 rounded-xl text-sm font-semibold shadow-sm" href="#">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+            Strategy
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="#">
+            <span class="material-symbols-outlined">analytics</span>
+            Delivery Metrics
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="#">
+            <span class="material-symbols-outlined">speed</span>
+            Team Velocity
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="#">
+            <span class="material-symbols-outlined">robot</span>
+            AI Atelier
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="#">
+            <span class="material-symbols-outlined">gavel</span>
+            Governance
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="#">
+            <span class="material-symbols-outlined">handyman</span>
+            Toolkits
+        </a>
+    </nav>
+    <div class="mt-auto space-y-1 border-t border-stone-100 pt-4">
+        <button class="w-full bg-primary text-on-primary py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-transform shadow-md mb-4">
+            <span class="material-symbols-outlined text-lg">add_circle</span>
+            New Initiative
+        </button>
+        <a class="flex items-center gap-3 px-4 py-2 text-stone-500 hover:text-emerald-700 text-sm font-medium" href="#">
+            <span class="material-symbols-outlined">help</span>
+            Help Center
+        </a>
+        <a class="flex items-center gap-3 px-4 py-2 text-stone-500 hover:text-emerald-700 text-sm font-medium" href="#">
+            <span class="material-symbols-outlined">logout</span>
+            Sign Out
+        </a>
+    </div>
+</aside>
+
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-8 pb-16">
+
+    <!-- Page Header -->
+    <header class="mb-10 flex justify-between items-end">
+        <div>
+            <h1 class="text-[32px] font-bold text-on-surface leading-tight tracking-tight">Delivery Strategy</h1>
+            <p class="text-on-surface-variant text-lg">How we ship faster by doing less at once.</p>
+        </div>
+        <div class="flex gap-3">
+            <div class="px-4 py-2 rounded-full glass-panel text-sm font-medium text-on-surface-variant flex items-center gap-2">
+                <span class="material-symbols-outlined text-lg text-primary">update</span>
+                Updated Q2 2026
+            </div>
+            <button class="px-4 py-2 rounded-full glass-panel text-sm font-medium text-primary flex items-center gap-2">
+                <span class="material-symbols-outlined text-lg">download</span>
+                Download Playbook
+            </button>
+        </div>
+    </header>
+
+    <!-- Context Metric Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+
+        <!-- Card 1: Context Switching Cost -->
+        <div class="glass-panel rounded-lg p-6 relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -mr-16 -mt-16 group-hover:scale-110 transition-transform duration-500"></div>
+            <div class="flex items-center gap-4 mb-4">
+                <div class="h-12 w-12 rounded-2xl bg-secondary-container flex items-center justify-center text-secondary">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sync_problem</span>
+                </div>
+                <span class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Context Switching</span>
+            </div>
+            <div class="flex items-baseline gap-3">
+                <span class="text-4xl font-bold text-on-surface tracking-tight">20–40%</span>
+            </div>
+            <p class="text-xs text-on-surface-variant mt-2">Engineering capacity lost when teams juggle 5+ parallel tracks</p>
+        </div>
+
+        <!-- Card 2: Current Cycle Time -->
+        <div class="glass-panel rounded-lg p-6 relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 group-hover:scale-110 transition-transform duration-500"></div>
+            <div class="flex items-center gap-4 mb-4">
+                <div class="h-12 w-12 rounded-2xl bg-primary-container flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">schedule</span>
+                </div>
+                <span class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Avg. Cycle Time</span>
+            </div>
+            <div class="flex items-baseline gap-3">
+                <span class="text-4xl font-bold text-on-surface tracking-tight">~18 days</span>
+                <span class="text-sm font-semibold text-secondary px-2 py-0.5 bg-secondary-container rounded-full">Today</span>
+            </div>
+            <p class="text-xs text-on-surface-variant mt-2">Target: 5–7 days after CoE adoption</p>
+        </div>
+
+        <!-- Card 3: Current WIP -->
+        <div class="glass-panel rounded-lg p-6 relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-tertiary-container/20 rounded-full -mr-16 -mt-16 group-hover:scale-110 transition-transform duration-500"></div>
+            <div class="flex items-center gap-4 mb-4">
+                <div class="h-12 w-12 rounded-2xl bg-tertiary-container flex items-center justify-center text-on-tertiary-fixed-variant">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">layers</span>
+                </div>
+                <span class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">WIP Per Team</span>
+            </div>
+            <div class="flex items-baseline gap-3">
+                <span class="text-4xl font-bold text-on-surface tracking-tight">5–8 items</span>
+                <span class="text-sm font-semibold text-tertiary px-2 py-0.5 bg-tertiary-container rounded-full">Today</span>
+            </div>
+            <p class="text-xs text-on-surface-variant mt-2">Target: 1–3 items matched to team capacity</p>
+        </div>
+    </div>
+
+    <!-- Philosophy Banner -->
+    <div class="philosophy-bg glass-panel rounded-lg p-10 mb-8 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-64 h-64 bg-primary/5 rounded-full -ml-32 -mt-32 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-48 h-48 bg-secondary/5 rounded-full -mr-24 -mb-24 pointer-events-none"></div>
+        <div class="relative grid grid-cols-12 gap-8 items-center">
+            <!-- Large Statement -->
+            <div class="col-span-12 lg:col-span-6">
+                <p class="text-[11px] font-black uppercase tracking-widest text-primary mb-4">The Core Principle</p>
+                <h2 class="text-[42px] font-black text-on-surface leading-[1.05] tracking-tight mb-0">
+                    Stop Starting.<br/>
+                    <span class="text-primary">Start Finishing.</span>
+                </h2>
+            </div>
+            <!-- Explanation -->
+            <div class="col-span-12 lg:col-span-6 lg:border-l lg:border-primary/10 lg:pl-8">
+                <p class="text-base text-on-surface leading-relaxed mb-4">
+                    When a team finishes one feature in days instead of juggling five for weeks, something counterintuitive happens: they become <span class="font-semibold text-primary">more agile</span>, not less.
+                </p>
+                <p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+                    If Product needs to change direction, they only have to wait for the current small batch to clear — days, not weeks — before the team can pivot. No sunk cost. No switching overhead. No partially-done features that can't be abandoned.
+                </p>
+                <div class="flex items-center gap-3 p-4 rounded-xl bg-primary/5">
+                    <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+                    <p class="text-xs text-primary font-semibold">Inspired by the Toyota Production System: limit WIP on the factory floor, and lead time drops proportionally.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bento Grid -->
+    <div class="grid grid-cols-12 gap-8">
+
+        <!-- The Problem -->
+        <div class="col-span-12 lg:col-span-7 glass-panel rounded-lg p-8">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-10 w-10 rounded-xl bg-secondary-container flex items-center justify-center text-secondary">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-on-surface">The Utilization Trap</h3>
+                    <p class="text-sm text-on-surface-variant">Why being busy destroys throughput</p>
+                </div>
+            </div>
+            <p class="text-sm text-on-surface leading-relaxed mb-6">
+                Opening every lane on a highway during rush hour while removing all traffic signals doesn't move traffic faster. Everything moves. Nothing arrives. That is the current state: teams optimized for <span class="font-semibold">looking busy</span> on everything, rather than <span class="font-semibold">shipping anything</span>.
+            </p>
+            <!-- Problem Stats Row -->
+            <div class="grid grid-cols-3 gap-4 mb-6">
+                <div class="p-4 rounded-xl bg-secondary-container/40">
+                    <p class="text-2xl font-black text-on-secondary-fixed">5–8</p>
+                    <p class="text-xs text-on-surface-variant mt-1 font-medium">features in-flight simultaneously</p>
+                </div>
+                <div class="p-4 rounded-xl bg-secondary-container/40">
+                    <p class="text-2xl font-black text-on-secondary-fixed">40%</p>
+                    <p class="text-xs text-on-surface-variant mt-1 font-medium">capacity lost to context switching</p>
+                </div>
+                <div class="p-4 rounded-xl bg-secondary-container/40">
+                    <p class="text-2xl font-black text-on-secondary-fixed">Late</p>
+                    <p class="text-xs text-on-surface-variant mt-1 font-medium">dependencies surface at release time</p>
+                </div>
+            </div>
+            <div class="p-4 rounded-xl bg-surface-dim">
+                <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-on-surface-variant mt-0.5 text-lg">format_quote</span>
+                    <p class="text-sm text-on-surface-variant italic leading-relaxed">The confusion is between <strong class="text-on-surface">utilization</strong> and <strong class="text-on-surface">flow</strong>. High utilization feels productive. But it is the primary cause of long, unpredictable cycle times.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- The Shift -->
+        <div class="col-span-12 lg:col-span-5 glass-panel rounded-lg p-8 flex flex-col">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-10 w-10 rounded-xl bg-primary-container flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-on-surface">Sequence Yet Agile</h3>
+                    <p class="text-sm text-on-surface-variant">What changes with the CoE</p>
+                </div>
+            </div>
+            <div class="flex-1 space-y-4">
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-primary/5">
+                    <div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-on-surface mb-1">Features ship in days, not months</p>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">Swarm the whole team on one or two items until they are done. Pull the next batch only when capacity is clear.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-primary/5">
+                    <div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-on-surface mb-1">Pivots cost days, not weeks</p>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">When Product changes direction, the team waits for the current small batch to clear — a few days — then pivots to the new priority with zero sunk cost.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-primary/5">
+                    <div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-on-surface mb-1">Accountability is mutual and visible</p>
+                        <p class="text-xs text-on-surface-variant leading-relaxed">Engineering commits to WIP limits and cycle time targets. Product commits to requirement completeness and priority stability within sequences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Three Pillars Section Header -->
+        <div class="col-span-12 mt-4">
+            <div class="flex items-end justify-between mb-6">
+                <div>
+                    <p class="text-[11px] font-black uppercase tracking-widest text-primary mb-1">How It Works</p>
+                    <h2 class="text-[28px] font-bold text-on-surface leading-tight tracking-tight">Three Pillars of the CoE</h2>
+                </div>
+                <p class="text-sm text-on-surface-variant max-w-xs text-right">Each pillar is designed to reinforce the others. They are not independent programs.</p>
+            </div>
+        </div>
+
+        <!-- Pillar 1: Lean Ways of Working -->
+        <div class="col-span-12 lg:col-span-4 glass-panel rounded-lg p-8 flex flex-col relative">
+            <div class="absolute top-6 right-6 w-10 h-10 rounded-full bg-primary/5 flex items-center justify-center">
+                <span class="text-lg font-black text-primary/40">01</span>
+            </div>
+            <div class="h-14 w-14 rounded-2xl bg-primary-container flex items-center justify-center text-primary mb-5">
+                <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">groups</span>
+            </div>
+            <h3 class="text-xl font-bold text-on-surface mb-1">Lean Ways of Working</h3>
+            <p class="text-sm text-on-surface-variant mb-6">People &amp; process — delivery treated with manufacturing-grade rigor</p>
+            <div class="flex-1 space-y-3">
+                <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-base mt-0.5" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+                    <div>
+                        <p class="text-sm font-semibold text-on-surface">PDCA cycles in retrospectives</p>
+                        <p class="text-xs text-on-surface-variant">Process evolves on evidence, not opinion</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-base mt-0.5" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+                    <div>
+                        <p class="text-sm font-semibold text-on-surface">Value stream mapping</p>
+                        <p class="text-xs text-on-surface-variant">Trace every step from idea to production, find the waste</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-base mt-0.5" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+                    <div>
+                        <p class="text-sm font-semibold text-on-surface">Time-boxed escalation protocols</p>
+                        <p class="text-xs text-on-surface-variant">Priority conflicts resolved without derailing delivery</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-base mt-0.5" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+                    <div>
+                        <p class="text-sm font-semibold text-on-surface">10-week coaching engagements</p>
+                        <p class="text-xs text-on-surface-variant">Embed, upskill, then fully disengage — no dependency created</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pillar 2: Delivery Orchestration -->
+        <div class="col-span-12 lg:col-span-4 glass-panel rounded-lg p-8 flex flex-col relative" style="background: rgba(255,255,255,0.75);">
+            <div class="absolute top-6 right-6 w-10 h-10 rounded-full bg-primary/5 flex items-center justify-center">
+                <span class="text-lg font-black text-primary/40">02</span>
+            </div>
+            <div class="h-14 w-14 rounded-2xl bg-primary flex items-center justify-center text-on-primary mb-5 shadow-lg">
+                <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+            </div>
+            <h3 class="text-xl font-bold text-on-surface mb-1">Delivery Orchestration</h3>
+            <p class="text-sm text-on-surface-variant mb-6">The org-wide heartbeat — coordination, metrics, and accountability</p>
+            <div class="flex-1 space-y-3">
+                <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-base mt-0.5" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+                    <div>
+                        <p class="text-sm font-semibold text-on-surface">Release train coordination</p>
+                        <p class="text-xs text-on-surface-variant">Dependencies sequenced before teams pull work into progress</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-base mt-0.5" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+                    <div>
+                        <p class="text-sm font-semibold text-on-surface">4 org-wide flow metrics</p>
+                        <p class="text-xs text-on-surface-variant">WIP, Cycle Time, Throughput, Work Item Age — tracked continuously</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-base mt-0.5" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+                    <div>
+                        <p class="text-sm font-semibold text-on-surface">Bidirectional SLAs</p>
+                        <p class="text-xs text-on-surface-variant">Engineering commits to cycle time; Product commits to requirement completeness</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-primary text-base mt-0.5" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+                    <div>
+                        <p class="text-sm font-semibold text-on-surface">Flow-based capacity planning</p>
+                        <p class="text-xs text-on-surface-variant">Estimates grounded in actual throughput data, not story points</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pillar 3: Tooling & Automation -->
+        <div class="col-span-12 lg:col-span-4 glass-panel rounded-lg p-8 flex flex-col relative">
+            <div class="absolute top-6 right-6 w-10 h-10 rounded-full bg-primary/5 flex items-center justify-center">
+                <span class="text-lg font-black text-primary/40">03</span>
+            </div>
+            <div class="h-14 w-14 rounded-2xl bg-tertiary-container flex items-center justify-center text-on-tertiary-fixed-variant mb-5">
+                <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">construction</span>
+            </div>
+            <h3 class="text-xl font-bold text-on-surface mb-1">Tooling &amp; Automation</h3>
+            <p class="text-sm text-on-surface-variant mb-5">The delivery pipeline treated as a product, built in two phases</p>
+            <div class="flex-1 space-y-3">
+                <div class="p-3 rounded-xl bg-primary/5 mb-1">
+                    <p class="text-[10px] font-black uppercase tracking-widest text-primary mb-2">Phase 1 — Available Now</p>
+                    <div class="space-y-1.5">
+                        <p class="text-xs text-on-surface font-medium flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary inline-block flex-shrink-0"></span>JQL flow dashboards in Jira</p>
+                        <p class="text-xs text-on-surface font-medium flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary inline-block flex-shrink-0"></span>Webhook WIP breach alerts</p>
+                        <p class="text-xs text-on-surface font-medium flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary inline-block flex-shrink-0"></span>Dependency locking + paved roads</p>
+                    </div>
+                </div>
+                <div class="p-3 rounded-xl bg-tertiary-container/40">
+                    <p class="text-[10px] font-black uppercase tracking-widest text-on-tertiary-fixed-variant mb-2">Phase 2 — Governance In Progress</p>
+                    <div class="space-y-1.5">
+                        <p class="text-xs text-on-surface font-medium flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed-variant inline-block flex-shrink-0"></span>AI ticket completeness analysis</p>
+                        <p class="text-xs text-on-surface font-medium flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed-variant inline-block flex-shrink-0"></span>LLM-based PRD review</p>
+                        <p class="text-xs text-on-surface font-medium flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed-variant inline-block flex-shrink-0"></span>Intelligent dependency mapping</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Engagement Lifecycle Timeline -->
+        <div class="col-span-12 glass-panel rounded-lg p-8">
+            <div class="mb-8">
+                <p class="text-[11px] font-black uppercase tracking-widest text-primary mb-1">Operating Model</p>
+                <div class="flex justify-between items-end">
+                    <h3 class="text-xl font-bold text-on-surface">Engagement Lifecycle</h3>
+                    <p class="text-sm text-on-surface-variant">Coaches embed, upskill, then disengage. No permanent dependencies created.</p>
+                </div>
+            </div>
+            <!-- Timeline -->
+            <div class="grid grid-cols-4 gap-0 relative">
+                <!-- Connecting line -->
+                <div class="absolute top-7 left-[12.5%] right-[12.5%] h-0.5 bg-gradient-to-r from-primary/40 via-primary/20 to-primary/10 z-0"></div>
+
+                <!-- Phase 1: Assess -->
+                <div class="relative z-10 flex flex-col items-center text-center px-4">
+                    <div class="h-14 w-14 rounded-full bg-primary flex items-center justify-center text-on-primary mb-4 shadow-lg">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">manage_search</span>
+                    </div>
+                    <div class="px-3 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-wider mb-3">Weeks 1–2</div>
+                    <h4 class="text-base font-bold text-on-surface mb-2">Assess</h4>
+                    <p class="text-xs text-on-surface-variant leading-relaxed">Map the team's value stream. Baseline flow metrics. Identify the top 3 bottlenecks.</p>
+                </div>
+
+                <!-- Phase 2: Embed -->
+                <div class="relative z-10 flex flex-col items-center text-center px-4">
+                    <div class="h-14 w-14 rounded-full bg-primary flex items-center justify-center text-on-primary mb-4 shadow-lg">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+                    </div>
+                    <div class="px-3 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-wider mb-3">Weeks 3–8</div>
+                    <h4 class="text-base font-bold text-on-surface mb-2">Embed</h4>
+                    <p class="text-xs text-on-surface-variant leading-relaxed">Implement WIP limits. Deploy flow dashboards. Train existing delivery leads on lean practices.</p>
+                </div>
+
+                <!-- Phase 3: Verify -->
+                <div class="relative z-10 flex flex-col items-center text-center px-4">
+                    <div class="h-14 w-14 rounded-full bg-primary flex items-center justify-center text-on-primary mb-4 shadow-lg">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+                    </div>
+                    <div class="px-3 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-wider mb-3">Weeks 9–10</div>
+                    <h4 class="text-base font-bold text-on-surface mb-2">Verify</h4>
+                    <p class="text-xs text-on-surface-variant leading-relaxed">Validate Tier 1 graduation gates are met. Confirm metrics are self-sustaining without coaching.</p>
+                </div>
+
+                <!-- Phase 4: Graduate -->
+                <div class="relative z-10 flex flex-col items-center text-center px-4">
+                    <div class="h-14 w-14 rounded-full bg-secondary flex items-center justify-center text-on-secondary mb-4 shadow-lg">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                    </div>
+                    <div class="px-3 py-0.5 rounded-full bg-secondary/10 text-secondary text-[10px] font-black uppercase tracking-wider mb-3">Week 11+</div>
+                    <h4 class="text-base font-bold text-on-surface mb-2">Graduate</h4>
+                    <p class="text-xs text-on-surface-variant leading-relaxed">Coach disengages. Team operates independently. Quarterly health checks continue.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Composition -->
+        <div class="col-span-12 glass-panel rounded-lg p-8">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <p class="text-[11px] font-black uppercase tracking-widest text-primary mb-1">The Team</p>
+                    <h3 class="text-xl font-bold text-on-surface">5 Roles. Augmented by AI Agents.</h3>
+                </div>
+                <p class="text-sm text-on-surface-variant max-w-sm text-right">Human coaches prove the methodology. AI agents carry it to every team simultaneously.</p>
+            </div>
+            <div class="grid grid-cols-5 gap-4">
+
+                <!-- Head of Delivery -->
+                <div class="p-5 rounded-xl bg-primary/5 flex flex-col items-center text-center group hover:bg-primary/10 transition-colors">
+                    <div class="h-12 w-12 rounded-2xl bg-primary flex items-center justify-center text-on-primary mb-3 shadow-md group-hover:scale-105 transition-transform">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">manage_accounts</span>
+                    </div>
+                    <p class="text-[10px] font-black uppercase tracking-widest text-primary mb-1">×1</p>
+                    <p class="text-sm font-bold text-on-surface mb-1">Head of Delivery</p>
+                    <p class="text-xs text-on-surface-variant leading-relaxed">CoE Lead. Reports to VP Engineering. Owns graduation outcomes and agent effectiveness.</p>
+                </div>
+
+                <!-- Lean Delivery Coaches -->
+                <div class="p-5 rounded-xl bg-primary/5 flex flex-col items-center text-center group hover:bg-primary/10 transition-colors">
+                    <div class="h-12 w-12 rounded-2xl bg-primary-container flex items-center justify-center text-primary mb-3 group-hover:scale-105 transition-transform">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+                    </div>
+                    <p class="text-[10px] font-black uppercase tracking-widest text-primary mb-1">×2</p>
+                    <p class="text-sm font-bold text-on-surface mb-1">Lean Delivery Coach</p>
+                    <p class="text-xs text-on-surface-variant leading-relaxed">10-week engagement cycles. 2–3 teams per quarter. Codify methods into the Coaching Agent.</p>
+                </div>
+
+                <!-- Release Train Engineer -->
+                <div class="p-5 rounded-xl bg-primary/5 flex flex-col items-center text-center group hover:bg-primary/10 transition-colors">
+                    <div class="h-12 w-12 rounded-2xl bg-primary-container flex items-center justify-center text-primary mb-3 group-hover:scale-105 transition-transform">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">train</span>
+                    </div>
+                    <p class="text-[10px] font-black uppercase tracking-widest text-primary mb-1">×1</p>
+                    <p class="text-sm font-bold text-on-surface mb-1">Release Train Engineer</p>
+                    <p class="text-xs text-on-surface-variant leading-relaxed">Sequences cross-team dependencies. Runs the macro delivery cadence across all pods.</p>
+                </div>
+
+                <!-- DevEx / Tooling Engineer -->
+                <div class="p-5 rounded-xl bg-primary/5 flex flex-col items-center text-center group hover:bg-primary/10 transition-colors">
+                    <div class="h-12 w-12 rounded-2xl bg-primary-container flex items-center justify-center text-primary mb-3 group-hover:scale-105 transition-transform">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">code</span>
+                    </div>
+                    <p class="text-[10px] font-black uppercase tracking-widest text-primary mb-1">×1</p>
+                    <p class="text-sm font-bold text-on-surface mb-1">DevEx / Tooling Engineer</p>
+                    <p class="text-xs text-on-surface-variant leading-relaxed">Builds Jira dashboards, webhook integrations, Phase 1 automation, and AI agent infrastructure.</p>
+                </div>
+
+                <!-- AI Agents -->
+                <div class="p-5 rounded-xl bg-secondary/5 flex flex-col items-center text-center group hover:bg-secondary/10 transition-colors border border-secondary/10">
+                    <div class="h-12 w-12 rounded-2xl bg-secondary-container flex items-center justify-center text-secondary mb-3 group-hover:scale-105 transition-transform">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">robot</span>
+                    </div>
+                    <p class="text-[10px] font-black uppercase tracking-widest text-secondary mb-1">×4 Agents</p>
+                    <p class="text-sm font-bold text-on-surface mb-1">AI Agents</p>
+                    <p class="text-xs text-on-surface-variant leading-relaxed">The scaling engine. Every team gets a delivery co-pilot without adding CoE headcount.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projected Outcomes -->
+        <div class="col-span-12 glass-panel rounded-lg p-8">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <p class="text-[11px] font-black uppercase tracking-widest text-primary mb-1">What to Expect</p>
+                    <h3 class="text-xl font-bold text-on-surface">Projected Outcomes at 90 Days</h3>
+                </div>
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></span>
+                    <span class="text-xs font-semibold text-on-surface-variant">Current State</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary inline-block ml-2"></span>
+                    <span class="text-xs font-semibold text-on-surface-variant">Target State</span>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="text-left text-[11px] font-black text-on-surface-variant uppercase tracking-widest border-b border-stone-200/50">
+                            <th class="pb-4 pl-4">Metric</th>
+                            <th class="pb-4">Current State</th>
+                            <th class="pb-4">Target State</th>
+                            <th class="pb-4">Timeline</th>
+                            <th class="pb-4 pr-4">Owner</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-100">
+                        <tr class="group hover:bg-stone-50/50 transition-colors">
+                            <td class="py-5 pl-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="h-8 w-8 rounded-lg bg-primary-container flex items-center justify-center text-primary">
+                                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">schedule</span>
+                                    </div>
+                                    <span class="text-sm font-bold text-on-surface">Avg. Cycle Time</span>
+                                </div>
+                            </td>
+                            <td class="py-5"><span class="text-sm font-semibold text-secondary">~18 days</span></td>
+                            <td class="py-5"><span class="text-sm font-bold text-primary">5–7 days</span></td>
+                            <td class="py-5"><span class="px-3 py-1 bg-primary-container text-on-primary-container text-[10px] font-bold rounded-full">90 days</span></td>
+                            <td class="py-5 pr-4 text-xs text-on-surface-variant">CoE + Engineering</td>
+                        </tr>
+                        <tr class="group hover:bg-stone-50/50 transition-colors">
+                            <td class="py-5 pl-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="h-8 w-8 rounded-lg bg-primary-container flex items-center justify-center text-primary">
+                                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">layers</span>
+                                    </div>
+                                    <span class="text-sm font-bold text-on-surface">WIP Per Team</span>
+                                </div>
+                            </td>
+                            <td class="py-5"><span class="text-sm font-semibold text-secondary">5–8 items</span></td>
+                            <td class="py-5"><span class="text-sm font-bold text-primary">1–3 items</span></td>
+                            <td class="py-5"><span class="px-3 py-1 bg-primary-container text-on-primary-container text-[10px] font-bold rounded-full">90 days</span></td>
+                            <td class="py-5 pr-4 text-xs text-on-surface-variant">CoE + Team Leads</td>
+                        </tr>
+                        <tr class="group hover:bg-stone-50/50 transition-colors">
+                            <td class="py-5 pl-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="h-8 w-8 rounded-lg bg-primary-container flex items-center justify-center text-primary">
+                                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">analytics</span>
+                                    </div>
+                                    <span class="text-sm font-bold text-on-surface">Flow Metrics Coverage</span>
+                                </div>
+                            </td>
+                            <td class="py-5"><span class="text-sm font-semibold text-secondary">None</span></td>
+                            <td class="py-5"><span class="text-sm font-bold text-primary">Org-wide</span></td>
+                            <td class="py-5"><span class="px-3 py-1 bg-primary-container text-on-primary-container text-[10px] font-bold rounded-full">30 days</span></td>
+                            <td class="py-5 pr-4 text-xs text-on-surface-variant">DevEx Engineer</td>
+                        </tr>
+                        <tr class="group hover:bg-stone-50/50 transition-colors">
+                            <td class="py-5 pl-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="h-8 w-8 rounded-lg bg-primary-container flex items-center justify-center text-primary">
+                                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                    </div>
+                                    <span class="text-sm font-bold text-on-surface">Product SLA Compliance</span>
+                                </div>
+                            </td>
+                            <td class="py-5"><span class="text-sm font-semibold text-secondary">Unmeasured</span></td>
+                            <td class="py-5"><span class="text-sm font-bold text-primary">≥ 90%</span></td>
+                            <td class="py-5"><span class="px-3 py-1 bg-tertiary-container text-on-tertiary-fixed-variant text-[10px] font-bold rounded-full">6 months</span></td>
+                            <td class="py-5 pr-4 text-xs text-on-surface-variant">Product + CoE</td>
+                        </tr>
+                        <tr class="group hover:bg-stone-50/50 transition-colors">
+                            <td class="py-5 pl-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="h-8 w-8 rounded-lg bg-primary-container flex items-center justify-center text-primary">
+                                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                                    </div>
+                                    <span class="text-sm font-bold text-on-surface">Time to First Outcomes</span>
+                                </div>
+                            </td>
+                            <td class="py-5"><span class="text-sm font-semibold text-secondary">N/A</span></td>
+                            <td class="py-5"><span class="text-sm font-bold text-primary">90 days from launch</span></td>
+                            <td class="py-5"><span class="px-3 py-1 bg-secondary-container text-on-secondary-fixed-variant text-[10px] font-bold rounded-full">Day 1</span></td>
+                            <td class="py-5 pr-4 text-xs text-on-surface-variant">CoE Lead</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div><!-- end bento grid -->
+
+</main>
+
+<!-- Floating Action -->
+<div class="fixed bottom-8 right-8 z-50">
+    <button class="h-16 w-16 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all group">
+        <span class="material-symbols-outlined text-3xl group-hover:rotate-90 transition-transform">add</span>
+    </button>
+</div>
+
+</body>
+</html>

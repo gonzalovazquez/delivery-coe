@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Team Velocity | UsMakesTwo Delivery CoE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(43, 45, 44, 0.08);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "rgba(255, 255, 255, 0.9)",
+                        "secondary-container": "#FBE9E3",
+                        "on-surface": "#2B2D2C",
+                        "on-secondary-fixed": "#451B10",
+                        "tertiary-container": "#E9EAE9",
+                        "on-tertiary-fixed-variant": "#444745",
+                        "inverse-surface": "#2C322D",
+                        "on-surface-variant": "#8C8F8D",
+                        "on-tertiary-container": "#2B2D2C",
+                        "on-primary-fixed": "#0C1F16",
+                        "secondary": "#E07A5F",
+                        "primary-fixed": "#D5E0D9",
+                        "surface-bright": "#FDFBF8",
+                        "surface-tint": "#4A6658",
+                        "outline": "rgba(255, 255, 255, 0.4)",
+                        "on-tertiary-fixed": "#191C1A",
+                        "surface-variant": "rgba(255, 255, 255, 0.4)",
+                        "primary-container": "#D5E0D9",
+                        "primary": "#4A6658",
+                        "on-error": "#FFFFFF",
+                        "inverse-on-surface": "#F7F5F2",
+                        "error": "#BA1A1A",
+                        "primary-fixed-dim": "#B1CDBE",
+                        "on-background": "#2B2D2C",
+                        "on-secondary-fixed-variant": "#A1442B",
+                        "surface-container-low": "rgba(255, 255, 255, 0.4)",
+                        "secondary-fixed": "#FBE9E3",
+                        "outline-variant": "rgba(43, 45, 44, 0.08)",
+                        "tertiary-fixed-dim": "#CACBCA",
+                        "surface-dim": "#E5E3E0",
+                        "on-secondary": "#FFFFFF",
+                        "on-primary": "#FFFFFF",
+                        "inverse-primary": "#B1CDBE",
+                        "error-container": "#FFDAD6",
+                        "surface-container": "rgba(255, 255, 255, 0.6)",
+                        "surface-container-high": "rgba(255, 255, 255, 0.8)",
+                        "surface-container-lowest": "#FFFFFF",
+                        "on-tertiary": "#FFFFFF",
+                        "on-primary-fixed-variant": "#334E41",
+                        "surface": "#F7F5F2",
+                        "background": "#F7F5F2",
+                        "secondary-fixed-dim": "#EFBDB1",
+                        "on-error-container": "#93000A",
+                        "on-primary-container": "#0C1F16",
+                        "tertiary-fixed": "#E9EAE9",
+                        "tertiary": "#8C8F8D",
+                        "on-secondary-container": "#451B10"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-stone-50/80 backdrop-blur-md shadow-sm flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-emerald-900">UsMakesTwo Delivery CoE</span>
+<div class="hidden md:flex items-center bg-stone-200/40 rounded-full px-4 py-1.5 gap-2 border border-stone-200/50">
+<span class="material-symbols-outlined text-stone-500 text-lg">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64 text-stone-800 placeholder-stone-400" placeholder="Search insights..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden lg:flex items-center gap-2 bg-primary text-on-primary px-5 py-2 rounded-full text-sm font-semibold active:scale-95 duration-150 shadow-md">
+<span class="material-symbols-outlined text-sm">auto_graph</span>
+                Global Report
+            </button>
+<div class="flex items-center gap-2">
+<button class="p-2 text-stone-600 hover:bg-stone-200/50 rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-stone-600 hover:bg-stone-200/50 rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="Close-up portrait of a professional engineering manager in a brightly lit studio with soft shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTLNTDVBOWzga8lgDlNgYpPo39kfMfVCC8LuPmsZuhonJap41lxf2Oef432x--DxxFtPp9Xm0MorDuV6TTYnp_dCr4kUYt7tBkoeiCzUuMYHA72o_DY3ADlqcShEWJ2RTfdT5VJQh9e-Xmg6wIGyYYp4GRIzM0A-TvXJH-jDE97A1fbObScUMbnUSl_v4mwtqJ-zd9pa7duciAz9Z35kjbWIZlYb58Vr5SpFPudv0wv0ZdWYaVcjZVw3zTrijnaV5Ds8qWt4ZK3Lp6"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-stone-50 border-r border-stone-200/50 shadow-xl flex flex-col p-4 gap-2 pt-20">
+<div class="px-4 mb-6">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forest</span>
+</div>
+<div>
+<h2 class="text-lg font-black text-emerald-900 leading-none">Sylvan Ethos</h2>
+<p class="text-[10px] uppercase tracking-wider text-stone-500 font-bold">Modern Engineering</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="overview.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="strategy.html">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+                Strategy
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="delivery-metrics.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Delivery Metrics
+            </a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-4 py-3 bg-emerald-50 text-emerald-800 rounded-xl text-sm font-semibold shadow-sm" href="team-velocity.html">
+<span class="material-symbols-outlined" data-icon="speed" style="font-variation-settings: 'FILL' 1;">speed</span>
+                Team Velocity
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="ai-atelier.html">
+<span class="material-symbols-outlined" data-icon="robot">robot</span>
+                AI Atelier
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="governance.html">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+                Governance
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="toolkits.html">
+<span class="material-symbols-outlined" data-icon="handyman">handyman</span>
+                Toolkits
+            </a>
+</nav>
+<div class="mt-auto space-y-1 border-t border-stone-100 pt-4">
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-transform shadow-md mb-4">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                New Initiative
+            </button>
+<a class="flex items-center gap-3 px-4 py-2 text-stone-500 hover:text-emerald-700 text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Help Center
+            </a>
+<a class="flex items-center gap-3 px-4 py-2 text-stone-500 hover:text-emerald-700 text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Sign Out
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-8 pb-12">
+<!-- Header -->
+<header class="mb-10 flex justify-between items-end">
+<div>
+<h1 class="text-[32px] font-bold text-on-surface leading-tight tracking-tight">Team Velocity &amp; Momentum</h1>
+<p class="text-on-surface-variant text-lg">Tracking agility and predictability across engineering squads.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 rounded-full glass-panel text-sm font-medium text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+                    Last 6 Sprints
+                </button>
+<button class="px-4 py-2 rounded-full glass-panel text-sm font-medium text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                    Filter Teams
+                </button>
+</div>
+</header>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+<div class="glass-panel rounded-lg p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex items-center gap-4 mb-4">
+<div class="h-12 w-12 rounded-2xl bg-primary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<span class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Avg. Velocity</span>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="text-4xl font-bold text-on-surface tracking-tight">54.8</span>
+<span class="text-sm font-semibold text-primary px-2 py-0.5 bg-primary-container rounded-full">+12%</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">Story points completed per sprint</p>
+</div>
+<div class="glass-panel rounded-lg p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -mr-16 -mt-16 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex items-center gap-4 mb-4">
+<div class="h-12 w-12 rounded-2xl bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Predictability</span>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="text-4xl font-bold text-on-surface tracking-tight">94%</span>
+<span class="text-sm font-semibold text-secondary px-2 py-0.5 bg-secondary-container rounded-full">High Confidence</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">Commitment vs Completion ratio</p>
+</div>
+<div class="glass-panel rounded-lg p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary-container/20 rounded-full -mr-16 -mt-16 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex items-center gap-4 mb-4">
+<div class="h-12 w-12 rounded-2xl bg-tertiary-container flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">balance</span>
+</div>
+<span class="text-sm font-bold text-on-surface-variant uppercase tracking-wider">Sprint Stability</span>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="text-4xl font-bold text-on-surface tracking-tight">88%</span>
+<span class="text-sm font-semibold text-tertiary px-2 py-0.5 bg-tertiary-container rounded-full">Steady</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2">Scope creep &amp; volatility index</p>
+</div>
+</div>
+<!-- Bento Grid Main Content -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Velocity Trend Chart -->
+<div class="col-span-12 lg:col-span-8 glass-panel rounded-lg p-8">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h3 class="text-xl font-bold text-on-surface">Velocity Trend Analysis</h3>
+<p class="text-sm text-on-surface-variant">Last 6 iterations performance breakdown</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-xs font-semibold text-on-surface-variant">Actual Velocity</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-xs font-semibold text-on-surface-variant">Target Velocity</span>
+</div>
+</div>
+</div>
+<!-- SVG Area Chart Placeholder -->
+<div class="relative h-[320px] w-full flex items-end justify-between px-2">
+<!-- Background Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none border-b border-stone-200/50">
+<div class="border-t border-stone-200/30 w-full h-0"></div>
+<div class="border-t border-stone-200/30 w-full h-0"></div>
+<div class="border-t border-stone-200/30 w-full h-0"></div>
+<div class="border-t border-stone-200/30 w-full h-0"></div>
+</div>
+<!-- Simulated Data Points/Visual -->
+<svg class="w-full h-full overflow-visible" viewbox="0 0 600 300">
+<!-- Target Path -->
+<path d="M 0 100 Q 150 110 300 90 T 600 80" fill="none" stroke="#E07A5F" stroke-dasharray="6,4" stroke-width="3"></path>
+<!-- Actual Area Gradient -->
+<defs>
+<lineargradient id="gradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4A6658" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#4A6658" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M 0 150 Q 120 130 240 160 T 480 120 T 600 100 V 300 H 0 Z" fill="url(#gradient)"></path>
+<path d="M 0 150 Q 120 130 240 160 T 480 120 T 600 100" fill="none" stroke="#4A6658" stroke-linecap="round" stroke-width="4"></path>
+<!-- Points -->
+<circle cx="240" cy="160" fill="#4A6658" r="6" stroke="white" stroke-width="2"></circle>
+<circle cx="480" cy="120" fill="#4A6658" r="6" stroke="white" stroke-width="2"></circle>
+<circle cx="600" cy="100" fill="#4A6658" r="6" stroke="white" stroke-width="2"></circle>
+</svg>
+<!-- Labels -->
+<div class="absolute -bottom-8 left-0 right-0 flex justify-between text-[10px] font-bold text-on-surface-variant px-4">
+<span>SPRINT 12</span>
+<span>SPRINT 13</span>
+<span>SPRINT 14</span>
+<span>SPRINT 15</span>
+<span>SPRINT 16</span>
+<span>CURRENT</span>
+</div>
+</div>
+</div>
+<!-- Sprint Breakdown Card -->
+<div class="col-span-12 lg:col-span-4 glass-panel rounded-lg p-8 flex flex-col">
+<h3 class="text-xl font-bold text-on-surface mb-2">Work Distribution</h3>
+<p class="text-sm text-on-surface-variant mb-8">Allocation by effort category</p>
+<div class="flex-1 flex flex-col justify-center gap-8">
+<!-- Progress Stacked Bar -->
+<div class="w-full h-12 flex rounded-full overflow-hidden shadow-inner bg-surface-dim">
+<div class="h-full bg-primary" style="width: 65%"></div>
+<div class="h-full bg-secondary" style="width: 20%"></div>
+<div class="h-full bg-on-tertiary-fixed-variant" style="width: 15%"></div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-sm font-medium">Features</span>
+</div>
+<span class="text-sm font-bold">65%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<span class="text-sm font-medium">Tech Debt</span>
+</div>
+<span class="text-sm font-bold">20%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-on-tertiary-fixed-variant"></div>
+<span class="text-sm font-medium">Maintenance</span>
+</div>
+<span class="text-sm font-bold">15%</span>
+</div>
+</div>
+<div class="mt-4 p-4 rounded-xl bg-primary/5 border border-primary/10">
+<p class="text-xs text-primary font-semibold text-center italic">"Investment in Features has increased by 8% since last cycle."</p>
+</div>
+</div>
+</div>
+<!-- Team Leaderboard Grid -->
+<div class="col-span-12 glass-panel rounded-lg p-8">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-xl font-bold text-on-surface">Squad Performance Grid</h3>
+<button class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">
+                        View All Teams <span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full">
+<thead>
+<tr class="text-left text-[11px] font-black text-on-surface-variant uppercase tracking-widest border-b border-stone-200/50 pb-4">
+<th class="pb-4 pl-4">Engineering Squad</th>
+<th class="pb-4">Velocity Spark</th>
+<th class="pb-4">Active Capacity</th>
+<th class="pb-4 text-center">Health Status</th>
+<th class="pb-4 text-right pr-4">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-stone-100">
+<!-- Alpha Squad -->
+<tr class="group hover:bg-stone-50/50 transition-colors">
+<td class="py-5 pl-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-xl bg-primary-container flex items-center justify-center text-primary font-bold">AS</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Alpha Squad</p>
+<p class="text-xs text-on-surface-variant">Payments Infrastructure</p>
+</div>
+</div>
+</td>
+<td class="py-5">
+<svg class="text-primary" height="24" width="100">
+<polyline fill="none" points="0,20 10,12 20,18 30,5 40,15 50,2 60,18 70,8 80,12 90,5 100,10" stroke="currentColor" stroke-linecap="round" stroke-width="2"></polyline>
+</svg>
+</td>
+<td class="py-5">
+<div class="w-24 bg-stone-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 92%"></div>
+</div>
+<p class="text-[10px] mt-1 font-semibold text-on-surface-variant">92% Utilized</p>
+</td>
+<td class="py-5 text-center">
+<span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full uppercase tracking-tighter">On Track</span>
+</td>
+<td class="py-5 text-right pr-4">
+<button class="p-2 hover:bg-stone-200/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Data Flow -->
+<tr class="group hover:bg-stone-50/50 transition-colors">
+<td class="py-5 pl-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-xl bg-tertiary-container flex items-center justify-center text-on-tertiary-fixed-variant font-bold">DF</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Data Flow</p>
+<p class="text-xs text-on-surface-variant">ETL Pipelines &amp; Analytics</p>
+</div>
+</div>
+</td>
+<td class="py-5">
+<svg class="text-secondary" height="24" width="100">
+<polyline fill="none" points="0,5 15,20 30,18 45,22 60,15 75,20 90,22 100,18" stroke="currentColor" stroke-linecap="round" stroke-width="2"></polyline>
+</svg>
+</td>
+<td class="py-5">
+<div class="w-24 bg-stone-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 105%"></div>
+</div>
+<p class="text-[10px] mt-1 font-semibold text-secondary">Over Capacity</p>
+</td>
+<td class="py-5 text-center">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-fixed-variant text-[10px] font-bold rounded-full uppercase tracking-tighter">At Risk</span>
+</td>
+<td class="py-5 text-right pr-4">
+<button class="p-2 hover:bg-stone-200/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- UX Nexus -->
+<tr class="group hover:bg-stone-50/50 transition-colors">
+<td class="py-5 pl-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-xl bg-primary-container flex items-center justify-center text-primary font-bold">UX</div>
+<div>
+<p class="text-sm font-bold text-on-surface">UX Nexus</p>
+<p class="text-xs text-on-surface-variant">Design Systems &amp; Core UI</p>
+</div>
+</div>
+</td>
+<td class="py-5">
+<svg class="text-primary" height="24" width="100">
+<polyline fill="none" points="0,20 15,10 30,12 45,5 60,8 75,2 90,5 100,2" stroke="currentColor" stroke-linecap="round" stroke-width="2"></polyline>
+</svg>
+</td>
+<td class="py-5">
+<div class="w-24 bg-stone-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 84%"></div>
+</div>
+<p class="text-[10px] mt-1 font-semibold text-on-surface-variant">84% Utilized</p>
+</td>
+<td class="py-5 text-center">
+<span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full uppercase tracking-tighter">On Track</span>
+</td>
+<td class="py-5 text-right pr-4">
+<button class="p-2 hover:bg-stone-200/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action for Mobile / Quick Context -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="h-16 w-16 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all group">
+<span class="material-symbols-outlined text-3xl group-hover:rotate-90 transition-transform">add</span>
+</button>
+</div>
+</body></html>

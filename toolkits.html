@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Toolkits | UsMakesTwo Delivery CoE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 8px 32px rgba(43, 45, 44, 0.08);
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "tertiary-fixed-dim": "#CACBCA",
+                    "surface-container-lowest": "#FFFFFF",
+                    "surface-variant": "rgba(255, 255, 255, 0.4)",
+                    "on-error": "#FFFFFF",
+                    "tertiary-fixed": "#E9EAE9",
+                    "surface-tint": "#4A6658",
+                    "primary-fixed-dim": "#B1CDBE",
+                    "on-tertiary-fixed-variant": "#444745",
+                    "surface-container-high": "rgba(255, 255, 255, 0.8)",
+                    "tertiary": "#8C8F8D",
+                    "surface-container-highest": "rgba(255, 255, 255, 0.9)",
+                    "secondary": "#E07A5F",
+                    "surface-bright": "#FDFBF8",
+                    "on-tertiary-fixed": "#191C1A",
+                    "secondary-fixed-dim": "#EFBDB1",
+                    "inverse-primary": "#B1CDBE",
+                    "on-tertiary-container": "#2B2D2C",
+                    "on-tertiary": "#FFFFFF",
+                    "primary-fixed": "#D5E0D9",
+                    "error": "#BA1A1A",
+                    "primary": "#4A6658",
+                    "on-primary-fixed-variant": "#334E41",
+                    "on-background": "#2B2D2C",
+                    "tertiary-container": "#E9EAE9",
+                    "surface-container": "rgba(255, 255, 255, 0.6)",
+                    "on-secondary-fixed": "#451B10",
+                    "primary-container": "#D5E0D9",
+                    "error-container": "#FFDAD6",
+                    "surface": "#F7F5F2",
+                    "inverse-surface": "#2C322D",
+                    "secondary-container": "#FBE9E3",
+                    "on-surface-variant": "#8C8F8D",
+                    "surface-dim": "#E5E3E0",
+                    "on-surface": "#2B2D2C",
+                    "on-primary-fixed": "#0C1F16",
+                    "secondary-fixed": "#FBE9E3",
+                    "outline-variant": "rgba(43, 45, 44, 0.08)",
+                    "on-primary": "#FFFFFF",
+                    "inverse-on-surface": "#F7F5F2",
+                    "on-secondary-fixed-variant": "#A1442B",
+                    "on-secondary-container": "#451B10",
+                    "on-primary-container": "#0C1F16",
+                    "surface-container-low": "rgba(255, 255, 255, 0.4)",
+                    "on-secondary": "#FFFFFF",
+                    "background": "#F7F5F2",
+                    "outline": "rgba(255, 255, 255, 0.4)",
+                    "on-error-container": "#93000A"
+                },
+                "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+                },
+                "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+                }
+            },
+        },
+    }
+</script>
+</head>
+<body class="bg-background text-on-background min-h-screen selection:bg-primary-fixed-dim">
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-stone-50/80 backdrop-blur-md shadow-sm flex justify-between items-center px-6 h-16">
+    <div class="flex items-center gap-8">
+        <span class="text-xl font-bold tracking-tight text-emerald-900">UsMakesTwo Delivery CoE</span>
+        <div class="hidden md:flex items-center bg-stone-200/40 rounded-full px-4 py-1.5 gap-2 border border-stone-200/50">
+            <span class="material-symbols-outlined text-stone-500 text-lg">search</span>
+            <input class="bg-transparent border-none focus:ring-0 text-sm w-64 text-stone-800 placeholder-stone-400" placeholder="Search insights..." type="text"/>
+        </div>
+    </div>
+    <div class="flex items-center gap-4">
+        <button class="hidden lg:flex items-center gap-2 bg-primary text-on-primary px-5 py-2 rounded-full text-sm font-semibold active:scale-95 duration-150 shadow-md">
+            <span class="material-symbols-outlined text-sm">auto_graph</span>
+            Global Report
+        </button>
+        <div class="flex items-center gap-2">
+            <button class="p-2 text-stone-600 hover:bg-stone-200/50 rounded-full transition-colors active:scale-95 duration-150">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button class="p-2 text-stone-600 hover:bg-stone-200/50 rounded-full transition-colors active:scale-95 duration-150">
+                <span class="material-symbols-outlined">settings</span>
+            </button>
+            <div class="h-8 w-8 rounded-full overflow-hidden border-2 border-primary/20">
+                <img alt="User Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTLNTDVBOWzga8lgDlNgYpPo39kfMfVCC8LuPmsZuhonJap41lxf2Oef432x--DxxFtPp9Xm0MorDuV6TTYnp_dCr4kUYt7tBkoeiCzUuMYHA72o_DY3ADlqcShEWJ2RTfdT5VJQh9e-Xmg6wIGyYYp4GRIzM0A-TvXJH-jDE97A1fbObScUMbnUSl_v4mwtqJ-zd9pa7duciAz9Z35kjbWIZlYb58Vr5SpFPudv0wv0ZdWYaVcjZVw3zTrijnaV5Ds8qWt4ZK3Lp6"/>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-stone-50 border-r border-stone-200/50 shadow-xl flex flex-col p-4 gap-2 pt-20">
+    <div class="px-4 mb-6">
+        <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-lg">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forest</span>
+            </div>
+            <div>
+                <h2 class="text-lg font-black text-emerald-900 leading-none">Sylvan Ethos</h2>
+                <p class="text-[10px] uppercase tracking-wider text-stone-500 font-bold">Modern Engineering</p>
+            </div>
+        </div>
+    </div>
+    <nav class="flex-1 space-y-1">
+        <a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="#">
+            <span class="material-symbols-outlined">dashboard</span>
+            Overview
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="#">
+            <span class="material-symbols-outlined">insights</span>
+            Strategy
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="#">
+            <span class="material-symbols-outlined">analytics</span>
+            Delivery Metrics
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="#">
+            <span class="material-symbols-outlined">speed</span>
+            Team Velocity
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="#">
+            <span class="material-symbols-outlined">robot</span>
+            AI Atelier
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 text-stone-500 hover:text-emerald-700 hover:translate-x-1 transition-transform text-sm font-medium" href="#">
+            <span class="material-symbols-outlined">gavel</span>
+            Governance
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 bg-emerald-50 text-emerald-800 rounded-xl text-sm font-semibold shadow-sm" href="#">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">handyman</span>
+            Toolkits
+        </a>
+    </nav>
+    <div class="mt-auto space-y-1 border-t border-stone-100 pt-4">
+        <button class="w-full bg-primary text-on-primary py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-transform shadow-md mb-4">
+            <span class="material-symbols-outlined text-lg">add_circle</span>
+            New Initiative
+        </button>
+        <a class="flex items-center gap-3 px-4 py-2 text-stone-500 hover:text-emerald-700 text-sm font-medium" href="#">
+            <span class="material-symbols-outlined">help</span>
+            Help Center
+        </a>
+        <a class="flex items-center gap-3 px-4 py-2 text-stone-500 hover:text-emerald-700 text-sm font-medium" href="#">
+            <span class="material-symbols-outlined">logout</span>
+            Sign Out
+        </a>
+    </div>
+</aside>
+
+<!-- Main Canvas -->
+<main class="ml-64 pt-24 px-8 pb-16 max-w-7xl">
+    <!-- Header Section -->
+    <header class="mb-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <span class="text-secondary font-bold tracking-widest text-xs uppercase mb-2 block">Delivery Automation</span>
+                <h1 class="text-5xl font-extrabold text-on-surface leading-tight tracking-tighter">
+                    The Delivery<br/><span class="text-primary italic font-light">Automation Stack.</span>
+                </h1>
+            </div>
+            <div class="flex gap-3">
+                <button class="bg-surface-container hover:bg-surface-container-high px-6 py-3 rounded-full text-sm font-semibold transition-all flex items-center gap-2 border border-outline">
+                    <span class="material-symbols-outlined text-[20px]">filter_list</span>
+                    Filter Catalog
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Carousel (Horizontal) -->
+    <section class="mb-16">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-bold text-on-surface">Featured Toolkits</h2>
+            <div class="flex gap-2">
+                <button class="w-10 h-10 rounded-full border border-outline flex items-center justify-center hover:bg-surface-container transition-all">
+                    <span class="material-symbols-outlined text-on-surface-variant">arrow_back</span>
+                </button>
+                <button class="w-10 h-10 rounded-full border border-outline flex items-center justify-center hover:bg-surface-container transition-all">
+                    <span class="material-symbols-outlined text-on-surface-variant">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+        <div class="flex overflow-x-auto gap-8 pb-8 hide-scrollbar snap-x">
+            <!-- Featured Card 1 -->
+            <div class="min-w-[420px] lg:min-w-[500px] h-[580px] rounded-lg relative overflow-hidden group snap-center shadow-lg">
+                <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="high-tech server room with glowing green lights and glass reflections, cinematic professional engineering aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1nWD-BVbI75m2FTdo625z6kGxGAswxr6eW8SQ6kPpgnuG3RfWgsEbWoTXu9gsEgLC-yyvtZJHdYvTKUOiKFtnN-mZh1_knXOnFFTG4p34s6dhvIqyLiKKu1MIzJrTklj6ttCVO8XCBDRnds-cjYsxWdFg-VODmHoksDW39mNCeyy0RlPnFHvChAfQYYOKRmqRFbl17AAuOM_h3X49hRhIvDRHAQLHCRlLUA9Eqw3ie0sDVE_FqeXFAzQnk5LCaofa7hSV0c2XXr3b"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 p-8 w-full">
+                    <div class="flex gap-2 mb-4">
+                        <span class="bg-primary/20 backdrop-blur-md text-primary-fixed border border-primary/30 px-3 py-1 rounded-full text-[10px] uppercase font-bold tracking-widest">Mastery Series</span>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-3 leading-tight">CI/CD Mastery:<br/>Automation at Scale</h3>
+                    <p class="text-stone-300 text-sm mb-6 max-w-sm">A deep dive into zero-downtime deployments, advanced Jenkins pipelines, and GitHub Actions orchestration.</p>
+                    <button class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-3 rounded-full font-bold text-sm hover:bg-white/20 transition-all flex items-center gap-3">
+                        Explore Toolkit
+                        <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Featured Card 2 -->
+            <div class="min-w-[420px] lg:min-w-[500px] h-[580px] rounded-lg relative overflow-hidden group snap-center shadow-lg">
+                <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="abstract digital connection network with blue and green light nodes, represents cloud architecture and global data flow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXu9-3eZegKLVa9ED9pn5bPIiaAhsIYONiaoE0aJ6LSbamT718_esOxjjXcBGk3VmfuxQQjhsU6WdoJeNZHQH7D7M-yhbED5nCiSeuibdJ8RfuV6gH_GO4smn_ZA9iuLH-ZOahyxNFFMKZRPjW57TiyOnsoWAG06sDK6KDUN20M_HJ6FfWvTAzvABqzW9NMSiZ6YMaKoj4KzQg0B-YcVZLHTud8cXDFpzWBCg_tQG2-pylWOD-fHbDJG7NitwbyHc8s5M2aGFyqBNj"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 p-8 w-full">
+                    <div class="flex gap-2 mb-4">
+                        <span class="bg-secondary/20 backdrop-blur-md text-secondary-fixed border border-secondary/30 px-3 py-1 rounded-full text-[10px] uppercase font-bold tracking-widest">Architecture</span>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-3 leading-tight">Microservices <br/>Design Patterns</h3>
+                    <p class="text-stone-300 text-sm mb-6 max-w-sm">Blueprints for resilient, distributed systems using event-driven architecture and service meshes.</p>
+                    <button class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-3 rounded-full font-bold text-sm hover:bg-white/20 transition-all flex items-center gap-3">
+                        Explore Toolkit
+                        <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Featured Card 3 -->
+            <div class="min-w-[420px] lg:min-w-[500px] h-[580px] rounded-lg relative overflow-hidden group snap-center shadow-lg">
+                <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="clean minimalist laboratory setting with geometric shapes and soft ambient green lighting, representing technical precision" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaIzePggb4muexwTBOYDNHdpnazyD0jXK8qEOzwnU2U4-P4L36KQIOJJZWjoZl_Qs0dbke5j7JKnl5I-SCVCtxdlLJZtXS0mjU8Wrx0Mi3dnJPuLQkhOTBcopkF_QWon0JPNJG6QJGDvXtJlbSk7Y0ctIidY4rEhGRCOdhUmPKAuP3WYsgR2LKh1mSQlmOrfWMq-tRUtt6pWjTG0Mjq3jVNfs_mQFOMEiLfBIQmkcN0f0EMo8zamL0DHcoxyhBUoQ4m5YaOpZ601yh"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 p-8 w-full">
+                    <div class="flex gap-2 mb-4">
+                        <span class="bg-emerald-500/20 backdrop-blur-md text-emerald-100 border border-emerald-500/30 px-3 py-1 rounded-full text-[10px] uppercase font-bold tracking-widest">Observability</span>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-3 leading-tight">Full-Stack <br/>Observability Kit</h3>
+                    <p class="text-stone-300 text-sm mb-6 max-w-sm">Mastering Prometheus, Grafana, and ELK stack for real-time system health insights.</p>
+                    <button class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-3 rounded-full font-bold text-sm hover:bg-white/20 transition-all flex items-center gap-3">
+                        Explore Toolkit
+                        <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CoE Automation Catalog Section -->
+    <section class="mb-20">
+        <div class="mb-10">
+            <h2 class="text-2xl font-bold text-on-surface mb-2">CoE Automation Catalog</h2>
+            <p class="text-on-surface-variant text-sm">Purpose-built tools that transform Jira from a ticket repository into a flow engine.</p>
+        </div>
+        <div class="grid grid-cols-12 gap-8">
+            <!-- Phase 1: Available Now -->
+            <div class="col-span-12 lg:col-span-6 rounded-lg p-8 border border-primary/10" style="background: rgba(74, 102, 88, 0.05);">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="px-3 py-1.5 rounded-full bg-primary text-on-primary text-[10px] uppercase font-bold tracking-wider flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        Phase 1
+                    </span>
+                </div>
+                <h3 class="text-lg font-bold text-on-surface mb-2">Available Now</h3>
+                <p class="text-on-surface-variant text-sm mb-8">Deterministic automation — no LLM, no InfoSec approval needed</p>
+
+                <div class="space-y-4 mb-8">
+                    <!-- Tool 1 -->
+                    <div class="flex gap-3">
+                        <span class="w-2 h-2 rounded-full bg-primary flex-shrink-0 mt-1.5"></span>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold text-on-surface">JQL Flow Dashboards</p>
+                            <p class="text-xs text-on-surface-variant mt-0.5">Real-time WIP, cycle time, and work item age tracking embedded in Jira. Reviewed weekly at Tier 1.</p>
+                        </div>
+                    </div>
+                    <!-- Tool 2 -->
+                    <div class="flex gap-3">
+                        <span class="w-2 h-2 rounded-full bg-primary flex-shrink-0 mt-1.5"></span>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold text-on-surface">Webhook WIP Alerts</p>
+                            <p class="text-xs text-on-surface-variant mt-0.5">Slack/Teams notifications fire automatically when teams breach their agreed WIP limits.</p>
+                        </div>
+                    </div>
+                    <!-- Tool 3 -->
+                    <div class="flex gap-3">
+                        <span class="w-2 h-2 rounded-full bg-primary flex-shrink-0 mt-1.5"></span>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold text-on-surface">Dependency Locking</p>
+                            <p class="text-xs text-on-surface-variant mt-0.5">Jira advanced issue linking prevents tickets from entering In Progress until upstream work is complete.</p>
+                        </div>
+                    </div>
+                    <!-- Tool 4 -->
+                    <div class="flex gap-3">
+                        <span class="w-2 h-2 rounded-full bg-primary flex-shrink-0 mt-1.5"></span>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold text-on-surface">Release Note Generator</p>
+                            <p class="text-xs text-on-surface-variant mt-0.5">Templated release notes auto-populated from structured Jira fields, pushed to Confluence on merge.</p>
+                        </div>
+                    </div>
+                    <!-- Tool 5 -->
+                    <div class="flex gap-3">
+                        <span class="w-2 h-2 rounded-full bg-primary flex-shrink-0 mt-1.5"></span>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold text-on-surface">PRD Templates</p>
+                            <p class="text-xs text-on-surface-variant mt-0.5">CoE-maintained templates with mandatory NFR sections and acceptance criteria checklists.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="w-full bg-primary text-on-primary px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-all flex items-center justify-center gap-2">
+                    Browse Phase 1 Tools
+                    <span class="material-symbols-outlined text-[18px]">arrow_right_alt</span>
+                </button>
+            </div>
+
+            <!-- Phase 2: Governance In Progress -->
+            <div class="col-span-12 lg:col-span-6 rounded-lg p-8 border border-tertiary-container" style="background: rgba(233, 234, 233, 0.30);">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="px-3 py-1.5 rounded-full bg-tertiary text-on-tertiary text-[10px] uppercase font-bold tracking-wider flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-stone-400"></span>
+                        Phase 2
+                    </span>
+                </div>
+                <h3 class="text-lg font-bold text-on-surface mb-2">Governance In Progress</h3>
+                <p class="text-on-surface-variant text-sm mb-4">AI-augmented — requires InfoSec and model risk governance approval</p>
+                <p class="text-on-surface-variant text-xs italic mb-8">Governance track running in parallel. Phase 1 delivers ~80% of the automation value while approval proceeds.</p>
+
+                <div class="space-y-4 mb-8">
+                    <!-- Tool 1 -->
+                    <div class="flex gap-3">
+                        <span class="w-2 h-2 rounded-full bg-tertiary flex-shrink-0 mt-1.5"></span>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold text-on-surface">AI Ticket Completeness</p>
+                            <p class="text-xs text-on-surface-variant mt-0.5">LLM analysis of incoming Jira tickets flags ambiguities and missing acceptance criteria before engineering begins.</p>
+                        </div>
+                    </div>
+                    <!-- Tool 2 -->
+                    <div class="flex gap-3">
+                        <span class="w-2 h-2 rounded-full bg-tertiary flex-shrink-0 mt-1.5"></span>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold text-on-surface">PRD vs Architecture Review</p>
+                            <p class="text-xs text-on-surface-variant mt-0.5">Cross-references product requirements against existing cloud architecture docs to surface conflicts.</p>
+                        </div>
+                    </div>
+                    <!-- Tool 3 -->
+                    <div class="flex gap-3">
+                        <span class="w-2 h-2 rounded-full bg-tertiary flex-shrink-0 mt-1.5"></span>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold text-on-surface">Intelligent Dependency Mapping</p>
+                            <p class="text-xs text-on-surface-variant mt-0.5">Suggests dependency links based on historical ticket relationships and team patterns.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-lg bg-surface-container text-center">
+                    <p class="text-xs text-on-surface-variant italic">Estimated availability: Q3 2026</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Standard Resources Grid -->
+    <section class="mb-20">
+        <div class="flex items-center justify-between mb-10">
+            <div>
+                <h2 class="text-2xl font-bold text-on-surface">Standard Resources</h2>
+                <p class="text-on-surface-variant text-sm mt-1">Foundation components for daily excellence.</p>
+            </div>
+            <a class="text-primary font-bold text-sm hover:underline flex items-center gap-2" href="#">
+                View All
+                <span class="material-symbols-outlined text-sm">trending_flat</span>
+            </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Resource Card 1: FinOps -->
+            <div class="bg-surface-container-low backdrop-blur-lg p-8 rounded-lg shadow-[0_8px_32px_rgba(43,45,44,0.08)] border border-outline hover:translate-y-[-4px] transition-all group">
+                <div class="w-14 h-14 rounded-2xl bg-secondary-container flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-on-secondary-container text-3xl" style="font-variation-settings: 'FILL' 1;">payments</span>
+                </div>
+                <h4 class="text-xl font-bold text-on-surface mb-2">FinOps Framework</h4>
+                <p class="text-on-surface-variant text-sm mb-8 leading-relaxed">Cost optimization strategies for multi-cloud environments and reservation management.</p>
+                <div class="flex items-center justify-between mt-auto pt-6 border-t border-outline-variant">
+                    <span class="text-[10px] font-bold text-tertiary uppercase tracking-wider">12 Artifacts</span>
+                    <button class="text-primary font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">
+                        Open
+                        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Resource Card 2: ADR Templates -->
+            <div class="bg-surface-container-low backdrop-blur-lg p-8 rounded-lg shadow-[0_8px_32px_rgba(43,45,44,0.08)] border border-outline hover:translate-y-[-4px] transition-all group">
+                <div class="w-14 h-14 rounded-2xl bg-primary-container flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-on-primary-container text-3xl" style="font-variation-settings: 'FILL' 1;">architecture</span>
+                </div>
+                <h4 class="text-xl font-bold text-on-surface mb-2">ADR Templates</h4>
+                <p class="text-on-surface-variant text-sm mb-8 leading-relaxed">Standardized Architectural Decision Records to capture technical evolution and rationale.</p>
+                <div class="flex items-center justify-between mt-auto pt-6 border-t border-outline-variant">
+                    <span class="text-[10px] font-bold text-tertiary uppercase tracking-wider">8 Templates</span>
+                    <button class="text-primary font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">
+                        Open
+                        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Resource Card 3: Security Hardening -->
+            <div class="bg-surface-container-low backdrop-blur-lg p-8 rounded-lg shadow-[0_8px_32px_rgba(43,45,44,0.08)] border border-outline hover:translate-y-[-4px] transition-all group">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-emerald-900 text-3xl" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                </div>
+                <h4 class="text-xl font-bold text-on-surface mb-2">Security Hardening</h4>
+                <p class="text-on-surface-variant text-sm mb-8 leading-relaxed">Infrastructure-as-Code scripts for automated security compliance and hardening.</p>
+                <div class="flex items-center justify-between mt-auto pt-6 border-t border-outline-variant">
+                    <span class="text-[10px] font-bold text-tertiary uppercase tracking-wider">25 Scripts</span>
+                    <button class="text-primary font-bold text-xs flex items-center gap-1 hover:gap-2 transition-all">
+                        Open
+                        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Help & Guidance Banner -->
+    <section class="relative bg-inverse-surface rounded-lg p-10 overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+        <div class="relative z-10 text-center md:text-left">
+            <h3 class="text-3xl font-bold text-inverse-on-surface mb-4">Can't find a specific toolkit?</h3>
+            <p class="text-stone-400 max-w-md">Our curators are constantly adding new resources. Submit a request or collaborate with our Engineering team to build a custom toolkit.</p>
+        </div>
+        <div class="relative z-10 flex gap-4">
+            <button class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold shadow-lg hover:opacity-90 transition-all">Submit Request</button>
+            <button class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-3 rounded-full font-bold hover:bg-white/20 transition-all">Contact COE</button>
+        </div>
+        <!-- Abstract graphic background -->
+        <div class="absolute right-0 top-0 w-1/3 h-full bg-gradient-to-l from-primary/20 to-transparent opacity-50"></div>
+    </section>
+</main>
+
+</body>
+</html>
